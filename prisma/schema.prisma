@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ProductCatalog {
+  id         String      @id @default(cuid())
+  nameRu     String      @map("name_ru")
+  aliases    Json
+  category   String
+  kcal100g   Float       @map("kcal_100g")
+  protein100g Float      @map("protein_100g")
+  fat100g    Float       @map("fat_100g")
+  carbs100g  Float       @map("carbs_100g")
+  items      EntryItem[]
+  createdAt  DateTime    @default(now()) @map("created_at")
+  updatedAt  DateTime    @updatedAt @map("updated_at")
+
+  @@index([nameRu])
+}
+
+model Entry {
+  id           String      @id @default(cuid())
+  entryDate    DateTime    @map("entry_date")
+  sourceText   String      @map("source_text")
+  totalKcal    Float       @map("total_kcal")
+  totalProtein Float       @map("total_protein")
+  totalFat     Float       @map("total_fat")
+  totalCarbs   Float       @map("total_carbs")
+  items        EntryItem[]
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+
+  @@index([entryDate, createdAt])
+}
+
+model EntryItem {
+  id               String         @id @default(cuid())
+  entryId          String         @map("entry_id")
+  productId        String?        @map("product_id")
+  nameRaw          String         @map("name_raw")
+  nameNormalized   String         @map("name_normalized")
+  grams            Float?
+  kcal             Float
+  protein          Float
+  fat              Float
+  carbs            Float
+  confidence       Float
+  rangeMin         Float?         @map("range_min")
+  rangeMax         Float?         @map("range_max")
+  needsUserConfirm Boolean        @default(false) @map("needs_user_confirm")
+  notes            String?
+  entry            Entry          @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  product          ProductCatalog? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+
+  @@index([entryId])
+  @@index([productId])
+}
+

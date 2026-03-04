@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.env.local
+coverage
+playwright-report
+test-results
+prisma/dev.db
+stt-service/__pycache__
+stt-service/.venv
+

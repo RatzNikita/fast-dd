@@ -1,0 +1,138 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Inter", sans-serif;
+  background: radial-gradient(circle at 20% 10%, #f5fff4 0%, #eef4ff 35%, #f7f8fb 100%);
+  color: #121a2a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #d8e0ef;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: #0d3f2d;
+}
+
+.site-header a {
+  color: #203047;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #dbe5f5;
+  padding: 1rem;
+  box-shadow: 0 14px 34px rgba(26, 49, 84, 0.08);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid.two {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #136f4f;
+  color: #fff;
+}
+
+button.secondary {
+  background: #e6eefb;
+  color: #123056;
+}
+
+button.danger {
+  background: #b61f2e;
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #cad5ea;
+  border-radius: 10px;
+  padding: 0.6rem;
+  font-size: 0.95rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid #ebf0f8;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.warning {
+  color: #8a2d00;
+  background: #fff1e7;
+  border: 1px solid #ffd2b5;
+  border-radius: 10px;
+  padding: 0.55rem;
+}
+
+.muted {
+  color: #5a6678;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 1rem;
+  }
+}
+
